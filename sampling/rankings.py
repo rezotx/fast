@@ -12,10 +12,10 @@
 
 
 import enspara.tpt
-#import msmbuilder.tpt
 import numpy as np
 import time
 import scipy.sparse as spar
+from sklearn.preprocessing import normalize
 from . import scalings
 from ..base import base
 from ..exception import ConvergenceWarning, ImproperlyConfigured
@@ -559,7 +559,7 @@ class string(base_ranking):
         nfm = enspara.tpt.net_fluxes(
             tprobs, self.start_states,
             self.end_states, populations=msm.eq_probs_)
-        path, flux = msmbuilder.tpt.top_path(
+        path, flux = enspara.tpt.top_path(
             self.start_states, self.end_states, nfm)
         # make all non-pathway states `nan`
         path_states = np.unique(path.flatten())
@@ -571,4 +571,3 @@ class string(base_ranking):
         new_rankings = np.array(np.copy(statistical_ranking), dtype=float)
         new_rankings[non_path_iis] = np.nan
         return new_rankings
-

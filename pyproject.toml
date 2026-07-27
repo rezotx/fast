@@ -12,6 +12,7 @@ dependencies = [
     "enspara>=0.3.1,<0.4",
     "mdtraj>=1.9",
     "numpy",
+    "scikit-learn",
     "scipy",
 ]
 
