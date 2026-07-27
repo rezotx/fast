@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fast"
+version = "0.0.0+rezo"
+description = "FAST adaptive sampling for molecular dynamics"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "enspara>=0.3.1,<0.4",
+    "mdtraj>=1.9",
+    "numpy",
+    "scipy",
+]
+
+[tool.setuptools]
+package-dir = {fast = "."}
+packages = [
+    "fast",
+    "fast.analysis",
+    "fast.md_gen",
+    "fast.msm_gen",
+    "fast.sampling",
+    "fast.submissions",
+]
